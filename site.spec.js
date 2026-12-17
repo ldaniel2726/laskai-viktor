@@ -10,8 +10,12 @@ test('menu destinations and local photos exist', async ({ page }) => {
   await expect(page.locator('nav a')).toHaveCount(4)
   for (const link of await page.locator('nav a').all())
     await expect(page.locator(await link.getAttribute('href'))).toHaveCount(1)
-  const photos = await page.locator('.splide__slide:not(.is-clone) img').all()
+  const photos = await page.locator('.splide__slide:not(.splide__slide--clone) img').all()
   expect(photos).toHaveLength(10)
   for (const photo of photos)
     expect((await page.request.get(await photo.getAttribute('src'))).ok()).toBeTruthy()
+})
+test('styles and gallery work offline', async ({ page }) => {
+  await expect(page.locator('#main')).toHaveCSS('background-image', /bg0.jpg/)
+  await expect(page.locator('.splide')).toHaveClass(/is-initialized/)
 })

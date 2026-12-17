@@ -12,7 +12,7 @@ From the repository root, start a static server with Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local preview](http://127.0.0.1:8000/). The page loads Tailwind CSS, Splide and YouTube embeds over the network. There is no build step.
+Open [the local preview](http://127.0.0.1:8000/). The CSS and Splide assets are checked in. After changing utility classes run `npm ci && npm run build` and commit the regenerated stylesheet. Run `npx playwright install chromium` and `npm test` for the offline browser checks.
 
 ## Editing the site
 

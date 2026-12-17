@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"playwright test"},"devDependencies":{"@playwright/test":"1.66.0"}}
+{"private":true,"scripts":{"test":"playwright test","build":"tailwindcss -i input.css -o site.css --content ./index.html --minify"},"devDependencies":{"@playwright/test":"1.66.0","@splidejs/splide":"4.1.4","tailwindcss":"3.4.19"}}
