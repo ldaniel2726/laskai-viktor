@@ -45,9 +45,23 @@
             #menu { top:5rem; right:1rem; width:min(18rem,90vw); padding:1rem; background:#14141ef5; border-radius:.5rem }
             #menu a { padding:.65rem }
         }
+        #viewer { background:#08090e; color:white; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0 }
+        #viewer img { width:100%; height:calc(100% - 5rem); object-fit:contain }
+        #viewer footer { display:flex; justify-content:center; align-items:center; gap:1rem }
+        #viewer button { padding:1rem; font-size:1.3rem }
+        .enlarge { width:100%; cursor:zoom-in }
+        html:has(#viewer[open]) { overflow:hidden }
     </style>
 </head>
 <body class="m-0 bg-slate-200">
+    <dialog id="viewer" aria-label="Képek">
+        <img alt="">
+        <footer>
+            <button data-prev aria-label="Előző">←</button><output></output>
+            <button data-next aria-label="Következő">→</button>
+            <button data-close aria-label="Bezárás">×</button>
+        </footer>
+    </dialog>
     <div id="main" class="w-full h-screen bg-no-repeat bg-center bg-cover bg-[url('./bg/bg0.jpg')]">
         <img class="absolute right-0 w-1/6 m-auto bottom-3" src="./logo/laskai_viktor_logo_feher.png" alt="">
         <button hidden id="toggle" aria-controls="menu">☰ Menü</button>
@@ -92,13 +106,22 @@
             </div>
         </section>
         <script>
+            const originals = [...document.querySelectorAll('.splide__slide img')];
+            originals.forEach((img, i) => {
+                const button = document.createElement('button');
+                button.className = 'enlarge';
+                button.dataset.index = i;
+                button.setAttribute('aria-label', (i + 1) + '. kép nagyítása');
+                img.replaceWith(button);
+                button.append(img);
+            });
             var splide = new Splide( '.splide', {
                 type: 'loop',
                 perPage: 1,
                 perMove: 1,
                 lazyLoad: 'nearby',
                 pagination: false,
-                keyboard: 'global',
+                keyboard: 'focused',
                 speed: 500,
             } );
             splide.mount();
@@ -142,6 +165,31 @@
     });
     document.addEventListener('click', e => { if (e.target !== toggle) closeMenu(); });
     matchMedia('(min-width:768px)').addEventListener('change', closeMenu);
+    </script>
+<script>
+    const viewer = document.querySelector('#viewer');
+    let position = 0;
+    function showPhoto(n) {
+        position = (n + originals.length) % originals.length;
+        const photo = viewer.querySelector('img');
+        photo.src = originals[position].src;
+        photo.alt = 'Laskai Viktor – ' + (position + 1);
+        viewer.querySelector('output').textContent = (position + 1) + ' / ' + originals.length;
+    }
+    document.querySelector('.splide').addEventListener('click', e => {
+        const button = e.target.closest('.enlarge');
+        if (button) {
+            showPhoto(Number(button.dataset.index));
+            viewer.showModal();
+        }
+    });
+    viewer.querySelector('[data-close]').onclick = () => viewer.close();
+    viewer.querySelector('[data-prev]').onclick = () => showPhoto(position - 1);
+    viewer.querySelector('[data-next]').onclick = () => showPhoto(position + 1);
+    viewer.onkeydown = e => {
+        if (e.key === 'ArrowLeft') showPhoto(position - 1);
+        if (e.key === 'ArrowRight') showPhoto(position + 1);
+    };
     </script>
 </body>
 </html>

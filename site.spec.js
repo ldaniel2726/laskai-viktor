@@ -31,3 +31,13 @@ test('mobile menu toggles, dismisses and follows anchors', async ({ page }) => {
   await expect(page).toHaveURL(/#videos$/)
   await expect(page.locator('nav')).toBeHidden()
 })
+test('viewer wraps around and closes', async ({ page }) => {
+  await page.locator('#photos').scrollIntoViewIfNeeded()
+  await page.locator('.splide__slide.is-active .enlarge').first().click({timeout:3000})
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator('#viewer output')).toHaveText('10 / 10')
+  await page.locator('[data-next]').click()
+  await expect(page.locator('#viewer output')).toHaveText('1 / 10')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#viewer')).toBeHidden()
+})
