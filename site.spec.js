@@ -46,3 +46,10 @@ test('embeds only the requested playlist', async ({ page }) => {
   await page.locator('a.video').nth(1).click()
   await expect(page.locator('iframe')).toHaveAttribute('src', /youtube-nocookie.com\/embed\/videoseries\?list=PL.+&autoplay=1/)
 })
+test('social preview uses the published page and local image', async ({ page }) => {
+  const root = await page.locator('link[rel=canonical]').getAttribute('href')
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', root)
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+  expect(image.startsWith(root)).toBe(true)
+  expect((await page.request.get(image.slice(root.length))).ok()).toBe(true)
+})
