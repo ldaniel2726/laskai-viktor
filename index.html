@@ -38,12 +38,20 @@
         #contact {
             background-image: url('./imgs/20170219__MG_9078-Edit.webp');
         }
+        #toggle { display:none }
+        @media(max-width:767px) {
+            #toggle:not([hidden]) { display:block; position:absolute; z-index:12; right:1rem; top:1rem; padding:.7rem 1rem; background:#14141e; color:white; border-radius:.5rem }
+            #toggle[aria-expanded=false] + nav { display:none }
+            #menu { top:5rem; right:1rem; width:min(18rem,90vw); padding:1rem; background:#14141ef5; border-radius:.5rem }
+            #menu a { padding:.65rem }
+        }
     </style>
 </head>
 <body class="m-0 bg-slate-200">
     <div id="main" class="w-full h-screen bg-no-repeat bg-center bg-cover bg-[url('./bg/bg0.jpg')]">
         <img class="absolute right-0 w-1/6 m-auto bottom-3" src="./logo/laskai_viktor_logo_feher.png" alt="">
-        <nav aria-label="Főmenü" class="absolute flex flex-col md:flex-row text-white sm:right-6 top-6 font-bold text-xl z-10 w-screen justify-end m-auto" style="font-family: menu">
+        <button hidden id="toggle" aria-controls="menu">☰ Menü</button>
+        <nav id="menu" aria-label="Főmenü" class="absolute flex flex-col md:flex-row text-white sm:right-6 top-6 font-bold text-xl z-10 w-screen justify-end m-auto" style="font-family: menu">
             <a href="#videos" class="md:mx-2 my-px transition-all duration-75 hover:text-red-600 hover:backdrop-blur-md cursor-pointer text-center md:text-right">Videos</a>
             <a href="#photos" class="md:mx-2 my-px transition-all duration-75 hover:text-red-600 hover:backdrop-blur-md cursor-pointer text-center md:text-right">Képek</a>
             <a href="#bio" class="md:mx-2 my-px transition-all duration-75 hover:text-red-600 hover:backdrop-blur-md cursor-pointer text-center md:text-right">Biográfia</a>
@@ -119,5 +127,21 @@
         </div>
         <div class="text-white w-full text-right bottom-3 justify-self-end self-end mb-10">Készítette: Lénárt Dániel</div>
     </div>
+<script>
+    const toggle = document.querySelector('#toggle');
+    const nav = document.querySelector('#menu');
+    const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.hidden = false;
+    closeMenu();
+    toggle.onclick = () => toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+    document.addEventListener('click', e => { if (e.target !== toggle) closeMenu(); });
+    matchMedia('(min-width:768px)').addEventListener('change', closeMenu);
+    </script>
 </body>
 </html>
