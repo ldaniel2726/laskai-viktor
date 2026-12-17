@@ -41,3 +41,8 @@ test('viewer wraps around and closes', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(page.locator('#viewer')).toBeHidden()
 })
+test('embeds only the requested playlist', async ({ page }) => {
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await page.locator('a.video').nth(1).click()
+  await expect(page.locator('iframe')).toHaveAttribute('src', /youtube-nocookie.com\/embed\/videoseries\?list=PL.+&autoplay=1/)
+})

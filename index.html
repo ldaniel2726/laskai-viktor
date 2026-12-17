@@ -51,6 +51,8 @@
         #viewer button { padding:1rem; font-size:1.3rem }
         .enlarge { width:100%; cursor:zoom-in }
         html:has(#viewer[open]) { overflow:hidden }
+        .video { width:100%; aspect-ratio:16/9; display:grid; place-items:center; background:#14141e; color:white; border-radius:.8rem }
+        a.video:hover, a.video:focus-visible { background:#312339; text-decoration:underline }
     </style>
 </head>
 <body class="m-0 bg-slate-200">
@@ -79,12 +81,12 @@
             <a href="https://open.spotify.com/album/3x3n0DNpKtTd5226DPJ5PW?si=8QaJK4COTI6LcFmQRzVXhg" target="_blank" aria-label="Spotify" rel="noopener"><svg viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke="#000000" class="w-[35px] h-[35px] hover:w-[45px] hover:my-4 transition-all duration-400 ease-in-out my-1 fill-white hover:fill-[#00DA5A]"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>Spotify</title> <defs> </defs> <g id="Icons" stroke="none" stroke-width="1" fill-rule="evenodd"> <g id="Color-" transform="translate(-200.000000, -460.000000)"><path d="M238.16,481.36 C230.48,476.8 217.64,476.32 210.32,478.6 C209.12,478.96 207.92,478.24 207.56,477.16 C207.2,475.96 207.92,474.76 209,474.4 C217.52,471.88 231.56,472.36 240.44,477.64 C241.52,478.24 241.88,479.68 241.28,480.76 C240.68,481.6 239.24,481.96 238.16,481.36 M237.92,488.08 C237.32,488.92 236.24,489.28 235.4,488.68 C228.92,484.72 219.08,483.52 211.52,485.92 C210.56,486.16 209.48,485.68 209.24,484.72 C209,483.76 209.48,482.68 210.44,482.44 C219.2,479.8 230,481.12 237.44,485.68 C238.16,486.04 238.52,487.24 237.92,488.08 M235.04,494.68 C234.56,495.4 233.72,495.64 233,495.16 C227.36,491.68 220.28,490.96 211.88,492.88 C211.04,493.12 210.32,492.52 210.08,491.8 C209.84,490.96 210.44,490.24 211.16,490 C220.28,487.96 228.2,488.8 234.44,492.64 C235.28,493 235.4,493.96 235.04,494.68 M224,460 C210.8,460 200,470.8 200,484 C200,497.2 210.8,508 224,508 C237.2,508 248,497.2 248,484 C248,470.8 237.32,460 224,460" id="Spotify"> </path> </g> </g> </g></svg></a>
         </div>
     </div>
-    <div id="videos" class="w-full h-[300vh] py-20 pl-6 md:px-20 lg:px-28">
+    <div id="videos" class="w-full py-20 pl-6 md:px-20 lg:px-28">
         <h2 class="h-[5%] text-6xl font-bold self-start text-center sm:text-left">Videos</h2>
-        <div class="flex flex-col items-center h-[95%] pt-6">
-            <div class="p-4 w-full"><p class="text-xl mb-3">Live Set</p><iframe class="w-full h-[80vh]" src="https://www.youtube.com/embed/PggPIifZTos" title="YouTube video player" frameborder="0" allowfullscreen></iframe></div>
-            <div class="p-4 w-full"><p class="text-xl mb-3">Music Videos</p><iframe class="w-full h-[80vh]" src="https://www.youtube.com/embed/videoseries?list=PLtvGB5KjMOI9XFeiZ7aeYurD3X4jpH01D" title="YouTube video player" frameborder="0" allow="autoplay; clipboard-write; picture-in-picture" allowfullscreen></iframe></div>
-            <div class="p-4 w-full"><p class="text-xl mb-3">Vlogok</p><iframe class="w-full h-[80vh]" src="https://www.youtube.com/embed/liU2THDRi4s" title="YouTube video player" frameborder="0" allow="autoplay; clipboard-write; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="flex flex-col items-center pt-6">
+            <div class="p-4 w-full"><p class="text-xl mb-3">Live Set</p><a class="video" data-video="PggPIifZTos" href="https://www.youtube.com/watch?v=PggPIifZTos">▶ Lejátszás a YouTube-on</a></div>
+            <div class="p-4 w-full"><p class="text-xl mb-3">Music Videos</p><a class="video" data-video="videoseries?list=PLtvGB5KjMOI9XFeiZ7aeYurD3X4jpH01D" href="https://www.youtube.com/playlist?list=PLtvGB5KjMOI9XFeiZ7aeYurD3X4jpH01D">▶ Lejátszás a YouTube-on</a></div>
+            <div class="p-4 w-full"><p class="text-xl mb-3">Vlogok</p><a class="video" data-video="liU2THDRi4s" href="https://www.youtube.com/watch?v=liU2THDRi4s">▶ Lejátszás a YouTube-on</a></div>
         </div>
     </div>
     <div id="photos" class="w-full h-auto min-h-screen py-20 px-12 md:px-20 lg:px-28 ">
@@ -190,6 +192,23 @@
         if (e.key === 'ArrowLeft') showPhoto(position - 1);
         if (e.key === 'ArrowRight') showPhoto(position + 1);
     };
+    </script>
+<script>
+    document.querySelectorAll('a.video').forEach(link => {
+        link.onclick = event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            const frame = document.createElement('iframe');
+            const url = new URL(link.dataset.video, 'https://www.youtube-nocookie.com/embed/');
+            url.searchParams.set('autoplay', '1');
+            frame.title = link.previousElementSibling.textContent;
+            frame.src = url.href;
+            frame.className = 'video';
+            frame.allow = 'autoplay; picture-in-picture; fullscreen';
+            link.replaceWith(frame);
+            frame.focus();
+        };
+    });
     </script>
 </body>
 </html>
