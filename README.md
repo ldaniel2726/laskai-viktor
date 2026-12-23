@@ -2,7 +2,7 @@
 
 [Visit the site](https://ldaniel2726.github.io/laskai-viktor/) · [Watch a live set](https://ldaniel2726.github.io/laskai-viktor/#videos) · [Browse the gallery](https://ldaniel2726.github.io/laskai-viktor/#photos)
 
-A single-page artist site for Hungarian DJ and producer Laskai Viktor. Visitors can watch live sets and music videos, browse photos, read his biography in Hungarian and find booking details.
+A single-page artist site for Hungarian DJ and producer Laskai Viktor. Visitors can watch live sets and music videos, browse photos, read his biography [in English](https://ldaniel2726.github.io/laskai-viktor/?lang=en) or Hungarian and find booking details.
 
 ## Local preview
 

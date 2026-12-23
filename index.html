@@ -18,6 +18,7 @@
     <meta property="og:image:alt" content="Laskai Viktor">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="./logo/laskai_viktor_logo_fekete_feher-01.png">
+    <script src="./language.js"></script>
     <script src="./assets/splide.min.js"></script>
     <link rel="stylesheet" href="./assets/splide.min.css">
     <style>
@@ -51,6 +52,10 @@
         #contact {
             background-image: url('./imgs/20170219__MG_9078-Edit.webp');
         }
+        #language { position:absolute; top:1rem; left:1rem; z-index:12; padding:.7rem 1rem; background:#14141eef; color:white; border:1px solid #ffffff60; border-radius:.5rem; font-weight:bold }
+        #contact a { overflow-wrap:anywhere; min-width:0 }
+        h2 { overflow-wrap:anywhere }
+        @media(max-width:600px) { h2.text-6xl { font-size:clamp(1.75rem,8vw,3rem) } }
         #toggle { display:none }
         @media(max-width:767px) {
             #toggle:not([hidden]) { display:block; position:absolute; z-index:12; right:1rem; top:1rem; padding:.7rem 1rem; background:#14141e; color:white; border-radius:.5rem }
@@ -80,6 +85,7 @@
     </dialog>
     <div id="main" class="w-full h-screen bg-no-repeat bg-center bg-cover bg-[url('./bg/bg0.webp')]">
         <img class="absolute right-0 w-1/6 m-auto bottom-3" src="./logo/laskai_viktor_logo_feher.png" alt="">
+        <a id="language" lang="en" href="?lang=en" aria-label="English">EN</a>
         <button hidden id="toggle" aria-controls="menu">☰ Menü</button>
         <nav id="menu" aria-label="Főmenü" class="absolute flex flex-col md:flex-row text-white sm:right-6 top-6 font-bold text-xl z-10 w-screen justify-end m-auto" style="font-family: menu">
             <a href="#videos" class="md:mx-2 my-px transition-all duration-75 hover:text-red-600 hover:backdrop-blur-md cursor-pointer text-center md:text-right">Videos</a>
@@ -127,12 +133,16 @@
                 const button = document.createElement('button');
                 button.className = 'enlarge';
                 button.dataset.index = i;
-                button.setAttribute('aria-label', (i + 1) + '. kép nagyítása');
+                button.setAttribute('aria-label', english ? 'Enlarge photo ' + (i + 1) : (i + 1) + '. kép nagyítása');
                 img.replaceWith(button);
                 button.append(img);
             });
             var splide = new Splide( '.splide', {
                 type: 'loop',
+                i18n: english ? {} : {
+                    prev: 'Előző kép', next: 'Következő kép', first: 'Első kép', last: 'Utolsó kép',
+                    carousel: 'Galéria', slide: 'Kép', slideLabel: '%s / %s'
+                },
                 perPage: 1,
                 perMove: 1,
                 lazyLoad: 'nearby',
@@ -146,12 +156,12 @@
     <div id="bio" class="w-full h-auto min-h-screen py-20 px-12 md:px-20">
         <h2 class="mb-12 text-6xl font-bold text-center sm:text-left">Biográfia</h2>
         <p class="text-sm font-bold tracking-tight md:text-lg lg:tracking-wide text-justify">
-            Laskai Viktor az elektronikus pop zene hazai nagykövete, zeneszerző, és Dj.Több mint húsz klipes dala jelent meg eddig a Magneoton kiadónál.
+            Laskai Viktor az elektronikus pop zene hazai nagykövete, zeneszerző, és DJ. Több mint húsz klipes dala jelent meg eddig a Magneoton kiadónál.
             A "Bent a neved" című slágere átlépte a 24 milliós megtekintést, valamint napjainkig szól a rádiókból.
             A saját nevén készített zenék szakítanak korábbi pop-os hozzáállásával, és egy sokkal őszintébb, teljesen elektronikus világba kalauzolja el a hallgatókat.
-            Rengeteg hazai fesztivál, klub és városi rendezvény fellépője, valamint számos külföldi ország klubjában megfordult már.2018-ban a világsztár INNA előtt lépett fel az Audi Arénában Győrben, valamint egy teltházas Budapest Park is köthető a nevéhez a Necc Party vendégeként.
+            Rengeteg hazai fesztivál, klub és városi rendezvény fellépője, valamint számos külföldi ország klubjában megfordult már. 2018-ban a világsztár INNA előtt lépett fel az Audi Arénában Győrben, valamint egy teltházas Budapest Park is köthető a nevéhez a Necc Party vendégeként.
             Olyan előadókkal dolgozott együtt mint, Péterfy Bori, Dér Heni, Kollányi Zsuzsi, Völgyesi Gabi,(Unique), Dé, Csordás Tibi (Fiesta), Meszka (Punnany Massif), Benji, Szűcs Krisztián (HS7) és KRSA (P.A.S.O.)
-            Dj szettjeiben a mai modern elektronikus pop műfajé a főszerep, de szívesen kalandozik az időben és hangzásokban a múlt nagy slágerei felé is.Stílusokon és tempókon átívelő zenéi szinte minden korosztályt megszólít.
+            Dj szettjeiben a mai modern elektronikus pop műfajé a főszerep, de szívesen kalandozik az időben és hangzásokban a múlt nagy slágerei felé is. Stílusokon és tempókon átívelő zenéi szinte minden korosztályt megszólít.
         </p>
     </div>
     <div id="contact" class="flex flex-col w-full h-screen pt-20 px-12 md:px-20 lg:px-28  bg-no-repeat bg-center bg-cover bg-[url('./imgs/DSC (6).webp')]">
@@ -161,7 +171,7 @@
                 <a href="mailto:viktor.laskai@gmail.com">viktor.laskai@gmail.com</a>
             </div>
             <div class="flex flex-row">
-                <a>+ 36 20 343 5003</a>
+                <a href="tel:+36203435003">+36 20 343 5003</a>
             </div>
         </div>
         <div class="text-white w-full text-right bottom-3 justify-self-end self-end mb-10">Készítette: Lénárt Dániel</div>
