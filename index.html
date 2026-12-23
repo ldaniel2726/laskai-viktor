@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="image" type="image/webp" href="./bg/bg0.webp" fetchpriority="high">
     <link rel="stylesheet" href="./site.css">
     <meta name="description" content="Laskai Viktor DJ és zeneszerző videói, koncertfelvételei, képei, életrajza és fellépésszervezési elérhetőségei.">
     <title>Laskai Viktor</title>
@@ -22,14 +23,17 @@
     <style>
         @font-face {
             font-family: def;
+            font-display: swap;
             src: url(fonts/RobotoMono-VariableFont_wght.ttf);
         }
         @font-face {
             font-family: titles;
+            font-display: swap;
             src: url(fonts/Unbounded-VariableFont_wght.ttf);
         }
         @font-face {
             font-family: menu;
+            font-display: swap;
             src: url(fonts/Oswald-VariableFont_wght.ttf);
         }
         * {
@@ -74,7 +78,7 @@
             <button data-close aria-label="Bezárás">×</button>
         </footer>
     </dialog>
-    <div id="main" class="w-full h-screen bg-no-repeat bg-center bg-cover bg-[url('./bg/bg0.jpg')]">
+    <div id="main" class="w-full h-screen bg-no-repeat bg-center bg-cover bg-[url('./bg/bg0.webp')]">
         <img class="absolute right-0 w-1/6 m-auto bottom-3" src="./logo/laskai_viktor_logo_feher.png" alt="">
         <button hidden id="toggle" aria-controls="menu">☰ Menü</button>
         <nav id="menu" aria-label="Főmenü" class="absolute flex flex-col md:flex-row text-white sm:right-6 top-6 font-bold text-xl z-10 w-screen justify-end m-auto" style="font-family: menu">
