@@ -16,7 +16,7 @@ test('menu destinations and local photos exist', async ({ page }) => {
     expect((await page.request.get(await photo.getAttribute('src'))).ok()).toBeTruthy()
 })
 test('styles and gallery work offline', async ({ page }) => {
-  await expect(page.locator('#main')).toHaveCSS('background-image', /bg0.jpg/)
+  await expect(page.locator('#main')).toHaveCSS('background-image', /bg0.webp/)
   await expect(page.locator('.splide')).toHaveClass(/is-initialized/)
 })
 test('mobile menu toggles, dismisses and follows anchors', async ({ page }) => {
@@ -52,4 +52,19 @@ test('social preview uses the published page and local image', async ({ page }) 
   const image = await page.locator('meta[property="og:image"]').getAttribute('content')
   expect(image.startsWith(root)).toBe(true)
   expect((await page.request.get(image.slice(root.length))).ok()).toBe(true)
+})
+test('mobile loads only the lightweight hero once', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  const requests = []
+  page.on('request', req => { if (req.url().includes('/bg/bg0.')) requests.push(req.url()) })
+  await page.reload()
+  expect(requests).toHaveLength(1)
+  expect(requests[0]).toMatch(/bg0\.webp$/)
+  const data = await page.request.get(requests[0])
+  expect((await data.body()).length).toBeLessThan(550000)
+  await page.evaluate(async () => {
+    const img = new Image()
+    img.src = './bg/bg0.webp'
+    await img.decode()
+  })
 })
